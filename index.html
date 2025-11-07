@@ -11,6 +11,8 @@
             integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
             crossorigin=""></script>
     <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <!-- ADDED BABEL SCRIPT FOR ON-THE-FLY TSX COMPILATION -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <style>
         :root {
             --background-color: #1a202c;
@@ -265,10 +267,14 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/index.css">
 </head>
 <body>
 <div id="root"></div>
-<script type="module" src="/index.tsx"></script>
+<!-- SCRIPT CONFIGURED WITH BABEL PRESETS -->
+<script type="text/babel"
+        data-presets="react,typescript"
+        data-type="module"
+        src="/index.tsx">
+</script>
 </body>
 </html>

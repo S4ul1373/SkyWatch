@@ -15,7 +15,8 @@ declare namespace L {
     }
     interface Marker extends Layer {
         setLatLng(latlng: [number, number]): this;
-        setIcon(any): this;
+        setIcon(icon: any): this;
+        setRotationAngle?(angle: number): this;
     }
     interface LayerGroup extends Layer {
         clearLayers(): this;
@@ -56,7 +57,7 @@ const CDMX_BOUNDS = { lamin: 19.0, lomin: -99.9, lamax: 19.8, lomax: -98.5 };
 const MAP_CENTER: [number, number] = [19.4326, -99.1332];
 const REFRESH_INTERVAL = 120000;
 const OPENSKY_API_URL = 'https://opensky-network.org/api/states/all';
-const PROXY_URL = 'https://cors.eu.org/';
+const PROXY_URL = 'https://corsproxy.io/?';
 const LOW_ALTITUDE_THRESHOLD_METERS = 3048; // 10,000 feet
 const REQUEST_TIMEOUT = 30000; // 30 seconds
 
@@ -390,13 +391,14 @@ const App: React.FC = () => {
                 const marker = currentMarkers[flight.icao24];
                 marker.setLatLng(latLng);
                 marker.setIcon(icon);
-                (marker as any).setRotationAngle?.(flight.true_track || 0);
+                marker.setRotationAngle?.(flight.true_track || 0);
                 marker.bindTooltip(tooltip, { permanent: false, direction: 'top', offset: [0, -10] });
             } else {
-                const marker = L.marker(latLng, {
+                const markerOptions: any = {
                     icon: icon,
                     rotationAngle: flight.true_track || 0,
-                } as any).addTo(mapRef.current!);
+                };
+                const marker = L.marker(latLng, markerOptions).addTo(mapRef.current!);
                 
                 marker.bindTooltip(tooltip, { permanent: false, direction: 'top', offset: [0, -10] });
                 currentMarkers[flight.icao24] = marker;
